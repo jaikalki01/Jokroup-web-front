@@ -43,7 +43,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Switch } from '@/components/ui/switch';
-import { toast } from '@/components/ui/use-toast';
+import { toast } from 'sonner';
 import { Plus, Pencil, Trash2, Tag, Search, Loader2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -142,11 +142,7 @@ const AdminCoupons = () => {
           setCoupons(mappedCoupons);
         }
       } catch (error) {
-        toast({
-          title: 'Error',
-          description: 'Failed to load coupons',
-          variant: 'destructive',
-        });
+        toast.error('Failed to load coupons');
       } finally {
         setIsLoading(false);
       }
@@ -210,18 +206,11 @@ const AdminCoupons = () => {
         active: newCoupon.active,
       }]);
 
-      toast({
-        title: 'Success',
-        description: `Coupon ${data.code} added successfully`,
-      });
+      toast.success(`Coupon ${data.code} added successfully`);
       setIsAddDialogOpen(false);
       addForm.reset();
     } catch (error) {
-      toast({
-        title: 'Error',
-        description: 'Failed to add coupon',
-        variant: 'destructive',
-      });
+      toast.error('Failed to add coupon');
     } finally {
       setIsSubmitting(false);
     }
@@ -265,24 +254,17 @@ const handleEditCoupon = async (data: CouponFormValues) => {
       prev.map((coupon) => (coupon.id === updated.id ? updated : coupon))
     );
 
-    toast({
-      title: "Coupon Updated",
-      description: `Coupon ${updated.code} updated successfully.`,
-    });
+    toast.success(`Coupon ${updated.code} updated successfully.`);
 
     setIsEditDialogOpen(false);
     editForm.reset();
   } catch (error: any) {
-    toast({
-      title: "Error Updating Coupon",
-      description: error.message || "There was an error updating the coupon.",
-      variant: "destructive",
-    });
+    toast.error(error.message || "There was an error updating the coupon.");
   }
 };
 
 
-const handleDeleteCoupon = async (couponId: number) => {
+const handleDeleteCoupon = async (couponId: string) => {
   const token = localStorage.getItem("token");
 
   try {
@@ -300,16 +282,9 @@ const handleDeleteCoupon = async (couponId: number) => {
 
     setCoupons((prev) => prev.filter((coupon) => coupon.id !== couponId));
 
-    toast({
-      title: "Coupon Deleted",
-      description: `Coupon has been deleted successfully.`,
-    });
+    toast.success(`Coupon has been deleted successfully.`);
   } catch (error: any) {
-    toast({
-      title: "Error Deleting Coupon",
-      description: error.message || "There was an error deleting the coupon.",
-      variant: "destructive",
-    });
+    toast.error(error.message || "There was an error deleting the coupon.");
   }
 };
 
@@ -337,16 +312,9 @@ const handleDeleteCoupon = async (couponId: number) => {
         c.id === coupon.id ? { ...c, active: newStatus } : c
       ));
 
-      toast({
-        title: newStatus ? 'Coupon Activated' : 'Coupon Deactivated',
-        description: `Coupon ${coupon.code} has been ${newStatus ? 'activated' : 'deactivated'}`,
-      });
+      toast.info(`Coupon ${coupon.code} has been ${newStatus ? 'activated' : 'deactivated'}`);
     } catch (error) {
-      toast({
-        title: 'Error',
-        description: 'Failed to update coupon status',
-        variant: 'destructive',
-      });
+      toast.error('Failed to update coupon status');
     }
   };
 

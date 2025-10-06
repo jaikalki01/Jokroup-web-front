@@ -3,6 +3,7 @@ import { useStore } from '@/contexts/StoreContext';
 import { ShoppingCart, Heart, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ProductGrid from '@/components/ProductGrid';
+import { BASE_URL } from '../config';
 
 const WishlistPage = () => {
   const { state, removeFromWishlist, addToCart } = useStore();
@@ -100,7 +101,7 @@ const WishlistPage = () => {
                     ? product.images
                     : JSON.parse(product.images);
                   if (images.length > 0) {
-                    imageUrl = `http://127.0.0.1:8000/static/${images[0].replace(/^\/+/, '')}`;
+                    imageUrl = `${BASE_URL.replace('/api/v1', '')}/static/${images[0].replace(/^\/+/, '')}`;
                   }
                 } catch (err) {
                   console.error("Error parsing product images:", err);

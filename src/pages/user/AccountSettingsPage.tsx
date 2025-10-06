@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner'; // ✅ using correct toast lib
 import axios from 'axios';
-import { BASE_URL } from '@/api/apihelper';
+import { BASE_URL } from '../../config';
 
 const AccountSettingsPage = () => {
   const { state } = useStore();

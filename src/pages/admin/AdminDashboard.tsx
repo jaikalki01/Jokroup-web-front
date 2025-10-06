@@ -2,6 +2,7 @@ import AdminLayout from '@/components/admin/AdminLayout';
 import { useStore } from '@/contexts/StoreContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, ShoppingBag, Tag, TrendingUp } from 'lucide-react';
+import { BASE_URL } from '../../config';
 
 // Define TypeScript interfaces for your data types
 interface Product {
@@ -142,7 +143,7 @@ const AdminDashboard = () => {
                     <div className="flex items-center gap-3">
                       {firstImage && (
                         <img
-                          src={`http://localhost:8000/${firstImage.replace(/^\/+/, '')}`}
+                          src={`${BASE_URL.replace('/api/v1', '')}/static/${firstImage.replace(/^\/+/, '')}`}
                           alt={product.name}
                           className="w-10 h-10 object-cover rounded"
                         />

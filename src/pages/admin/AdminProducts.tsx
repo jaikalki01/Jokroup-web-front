@@ -3,8 +3,7 @@ import AdminLayout from '@/components/admin/AdminLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'sonner';
 import {
   Dialog,
   DialogContent,
@@ -23,7 +22,7 @@ import {
 } from '@/components/ui/table';
 import axios from 'axios';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BASE_URL } from '@/api/apihelper';
+import { BASE_URL } from '../../config';
 import { Search, Filter, X } from 'lucide-react';
 
 interface Product {
@@ -376,7 +375,7 @@ const AddProductForm = () => {
                             }
                             return imagesArray[0] ? (
                               <img
-                                src={`${BASE_URL}/${imagesArray[0].replace(/^\/+/, '')}`}
+                                src={`${BASE_URL.replace('/api/v1', '')}/static/${imagesArray[0].replace(/^\/+/, '')}`}
                                 alt={product.name}
                                 className="w-10 h-10 object-cover rounded"
                               />

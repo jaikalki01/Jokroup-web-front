@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Product } from '@/types';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import ProductGrid from './ProductGrid';
+import { BASE_URL } from '../config';
 
 const FeaturedProducts = () => {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
@@ -14,7 +15,7 @@ const FeaturedProducts = () => {
     // Always fetch all products on mount
     const fetchAllProducts = async () => {
       try {
-        const response = await fetch('http://localhost:8000/api/v1/product/list');
+        const response = await fetch(`${BASE_URL}/product/list`);
         const data = await response.json();
         setAllProducts(Array.isArray(data) ? data : data.products || []);
       } catch (error) {
@@ -29,7 +30,7 @@ const FeaturedProducts = () => {
     if (tab === 'new' && newArrivals.length === 0) {
       const fetchNewArrivals = async () => {
         try {
-          const response = await fetch('http://localhost:8000/api/v1/product/new-arrivals');
+          const response = await fetch(`${BASE_URL}/product/new-arrivals`);
           const data = await response.json();
           setNewArrivals(Array.isArray(data) ? data : data.products || []);
         } catch (error) {
@@ -41,7 +42,7 @@ const FeaturedProducts = () => {
     if (tab === 'bestseller' && bestSellers.length === 0) {
       const fetchBestSellers = async () => {
         try {
-          const response = await fetch('http://localhost:8000/api/v1/product/list?bestSeller=true');
+          const response = await fetch(`${BASE_URL}/product/list?bestSeller=true`);
           const data = await response.json();
           setBestSellers(Array.isArray(data) ? data : data.products || []);
         } catch (error) {

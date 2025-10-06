@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Filter, Search } from 'lucide-react';
+import { BASE_URL } from '../config';
+import { setCategories, } from '../api/apihelper';
 
 type Category = {
   category_id: string;
@@ -44,7 +46,7 @@ const CategoryPage = () => {
 
   // Fetch all categories on mount
   useEffect(() => {
-    fetch('http://localhost:8000/api/v1/cat/list')
+    fetch(`${BASE_URL}/cat/list`)
       .then(res => res.json())
       .then(data => setCategories(data))
       .catch(console.error);
@@ -52,7 +54,7 @@ const CategoryPage = () => {
 
   // Fetch all subcategories on mount
   useEffect(() => {
-    fetch('http://localhost:8000/api/v1/cat/subcategory/list')
+    fetch(`${BASE_URL}/cat/subcategory/list`)
       .then(res => res.json())
       .then(data => setSubcategories(data))
       .catch(console.error);
@@ -106,7 +108,7 @@ const CategoryPage = () => {
       params.append('search', searchQuery.trim());
     }
 
-    fetch(`http://localhost:8000/api/v1/product/list?${params.toString()}`)
+    fetch(`${BASE_URL}/product/list?${params.toString()}`)
       .then(res => res.json())
       .then(data => setProducts(data))
       .catch(console.error);

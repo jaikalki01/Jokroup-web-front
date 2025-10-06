@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { BASE_URL } from '@/api/apihelper';
+import { BASE_URL } from '../config';
 import { User } from '@/types';
 import { toast } from 'sonner';
 
@@ -9,7 +9,7 @@ export const login = async (email: string, password: string): Promise<User> => {
   formData.append('username', email);
   formData.append('password', password);
 
-  const response = await axios.post(`${BASE_URL}/users/login`, formData, {
+  const response = await axios.post<{ access_token: string }>(`${BASE_URL}/users/login`, formData, {
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
     },
@@ -18,8 +18,7 @@ export const login = async (email: string, password: string): Promise<User> => {
   const token = response.data.access_token;
   if (!token) throw new Error("Token not received");
 
-  // ❗ Use explicit header instead of axios.defaults
-  const userResponse = await axios.get(`${BASE_URL}/users/me`, {
+  const userResponse = await axios.get<User>(`${BASE_URL}/users/me`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -41,7 +40,7 @@ export const register = async (
   password: string
 ): Promise<void> => {
   try {
-    const response = await axios.post(`${BASE_URL}/users/signUp`, {
+    const response = await axios.post<{ message: string }>(`${BASE_URL}/users/signUp`, {
       first_name,
       last_name,
       email,

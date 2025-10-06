@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'; // Import useNavigate
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ShoppingBag } from 'lucide-react';
+import { BASE_URL } from '../../config';
 
 interface TrackingUpdate {
   id: number;
@@ -21,7 +22,7 @@ const OrderPage = () => {
     // Fetch order tracking data from the backend
     const fetchOrderTracking = async () => {
       try {
-        const response = await fetch(`/api/v1/product/${orderId}/tracking`);
+        const response = await fetch(`${BASE_URL}/product/${orderId}/tracking`);
         if (response.ok) {
           const data = await response.json();
           setTrackingUpdates(data.tracking);

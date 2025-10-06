@@ -12,7 +12,7 @@ import {
   TableHeader, 
   TableRow 
 } from '@/components/ui/table';
-import { toast } from '@/components/ui/use-toast';
+import { toast } from 'sonner';
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -22,7 +22,7 @@ import {
   Filter,
   X
 } from 'lucide-react';
-import { BASE_URL } from '@/api/apihelper';
+import { BASE_URL } from '../../config';
 import {
   Select,
   SelectContent,
@@ -55,11 +55,7 @@ const AdminUsers = () => {
     const fetchUsers = async () => {
       const token = JSON.parse(localStorage.getItem("currentUser") || "{}")?.token;
       if (!token) {
-        toast({
-          title: "Unauthorized",
-          description: "Please login first.",
-          variant: "destructive",
-        });
+        toast.error("Please login first.");
         return;
       }
 
@@ -71,16 +67,12 @@ const AdminUsers = () => {
           },
         });
 
-        setUsers(response.data);
+        setUsers(response.data as User[]);
         setError(null);
       } catch (error) {
         console.error("Failed to fetch users:", error);
         setError("Failed to load users. Please try again later.");
-        toast({
-          title: "Error",
-          description: "Failed to load users",
-          variant: "destructive",
-        });
+        toast.error("Failed to load users");
       } finally {
         setLoading(false);
       }

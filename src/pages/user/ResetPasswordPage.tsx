@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { BASE_URL } from '../../config';
 
 const ResetPasswordPage = () => {
   const [searchParams] = useSearchParams();
@@ -25,7 +26,7 @@ const ResetPasswordPage = () => {
     setError('');
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/v1/users/reset-password', {
+      const res = await fetch(`${BASE_URL}/users/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, new_password: newPassword })
