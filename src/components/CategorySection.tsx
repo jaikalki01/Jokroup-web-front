@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
-import BASE_URL from "../api/apihelper";
+import { BASE_URL } from '../config';
+import { getCategories } from '../api/apihelper';
 
 const CategorySection = () => {
   const [categories, setCategories] = useState([]);
@@ -12,9 +12,9 @@ const CategorySection = () => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await axios.get(`${BASE_URL}/api/v1/cat/list`);
-        if (Array.isArray(response.data)) {
-          setCategories(response.data);
+        const response = await getCategories();
+        if (Array.isArray(response)) {
+          setCategories(response);
         } else {
           setCategories([]);
           setError('Categories data is not available');
@@ -57,8 +57,8 @@ const CategorySection = () => {
                     ? category.image
                     : category.image
                     ? category.image.startsWith('/static/')
-                      ? `http://localhost:8000${category.image}`
-                      : `http://localhost:8000/static/category/${category.image.replace(/^\/+/, '')}`
+                      ? `${BASE_URL.replace('/api/v1', '')}${category.image}`
+                      : `${BASE_URL.replace('/api/v1', '')}/static/category/${category.image.replace(/^\/+/, '')}`
                     : '/placeholder.svg'
                 }
                 alt={category.name}

@@ -6,8 +6,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { ShoppingCart, Trash2, X } from 'lucide-react';
-import { toast } from '@/components/ui/use-toast';
+import { toast } from 'sonner';
 import ProductGrid from '@/components/ProductGrid';
+import { BASE_URL } from '../config';
 
 type CouponResponse = {
   code: string;
@@ -91,7 +92,7 @@ const calculateTotal = (subtotal: number, shipping: number, discount: number, di
     setIsApplyingCoupon(true);
   
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/v1/coupon/?code=${couponCode.trim().toUpperCase()}`);
+      const res = await fetch(`${BASE_URL}/coupon/?code=${couponCode.trim().toUpperCase()}`);
       const responseData = await res.json();
   
       console.log("Coupon API Response:", responseData);
@@ -134,18 +135,11 @@ const calculateTotal = (subtotal: number, shipping: number, discount: number, di
   
       setDiscount(discount);
   
-      toast({
-        title: 'Success',
-        description: `Coupon applied! You saved ₹${discount.toFixed(0)}`,
-      });
+      toast.success(`Coupon applied! You saved ₹${discount.toFixed(0)}`);
   
     } catch (err: any) {
       console.error("Coupon error:", err.message);
-      toast({
-        title: 'Error',
-        description: err.message || 'Invalid coupon code',
-        variant: 'destructive',
-      });
+      toast.error(err.message || 'Invalid coupon code');
     } finally {
       setIsApplyingCoupon(false);
     }
@@ -154,18 +148,11 @@ const calculateTotal = (subtotal: number, shipping: number, discount: number, di
   
   const handleCheckout = () => {
     if (cartItems.length === 0) {
-      toast({
-        title: 'Empty Cart',
-        description: 'Your cart is empty. Add items before checkout.',
-        variant: 'destructive',
-      });
+      toast.error('Your cart is empty. Add items before checkout.');
       return;
     }
 
-    toast({
-      title: 'Order Placed',
-      description: 'Your order has been placed successfully!',
-    });
+    toast.success('Your order has been placed successfully!');
 
     clearCart();
     navigate('/');
@@ -238,7 +225,7 @@ const calculateTotal = (subtotal: number, shipping: number, discount: number, di
                       console.error("Error parsing product images:", e);
                     }
                     const firstImage = imagesArray[0]
-                      ? `http://localhost:8000/static/${imagesArray[0].replace(/^\/+/, "")}`
+                      ? `${BASE_URL.replace('/api/v1', '')}/static/${imagesArray[0].replace(/^\/+/, "")}`
                       : "/placeholder.svg";
 
                     return (

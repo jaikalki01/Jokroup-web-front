@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { Product, User, Category, Coupon } from '../types';
-import { BASE_URL } from '@/config';
+// import { BASE_URL } from '../config';
+const BASE_URL = "http://127.0.0.1:8000/api/v1";
 
 // Generate auth header with token
 export const getAuthHeaders = () => {
@@ -62,7 +63,7 @@ export const deleteProduct = async (id: string) => {
 // ---------------------------
 
 export const getCategories = async (): Promise<Category[]> => {
-  const res = await axios.get<Category[]>(`${BASE_URL}/cat/category`);
+  const res = await axios.get<Category[]>(`${BASE_URL}/cat/list`);
   return res.data;
 };
 

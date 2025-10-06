@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useReducer, useEffect, useCallback } from 'react';
 import { Product, User, CartItem, WishlistItem, Coupon } from '@/types';
-import { toast } from '@/components/ui/use-toast';
+import { toast } from 'sonner';
 import { products, users, coupons } from '@/api/apihelper';
 import axios from 'axios';
 import { login as apiLogin, register as apiRegister, logout as apiLogout } from '@/auth/authService';
-import { BASE_URL } from '@/api/apihelper';
+import { BASE_URL } from '../config';
 
 interface StoreState {
   products: Product[];
@@ -236,7 +236,7 @@ if (storedUser) {
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     try {
       // Correct endpoint for getting the current user
-      const res = await axios.get(`${BASE_URL}/users/me`, {
+      const res = await axios.get<User>(`${BASE_URL}/users/me`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -264,11 +264,7 @@ if (storedUser) {
 
       } catch (error) {
         console.error('Initialization error:', error);
-        toast({
-          title: 'Error',
-          description: 'Failed to initialize application data',
-          variant: 'destructive',
-        });
+        toast.error('Failed to initialize application data');
       } finally {
         dispatch({ type: 'SET_LOADING_STATE', payload: false });
       }
@@ -363,11 +359,11 @@ if (storedUser) {
       const user = await apiLogin(email, password);
       dispatch({ type: 'SET_USER', payload: user });
       // No need to save to storage again as it's already done in apiLogin
-      toast({ title: 'Logged in successfully' });
+      toast.success('Logged in successfully');
       return true;
     } catch (error: any) {
       dispatch({ type: 'SET_AUTH_ERROR', payload: 'Invalid credentials' });
-      toast({ title: 'Login failed', description: error.message, variant: 'destructive' });
+      toast.error(error.message || 'Login failed');
       return false;
     } finally {
       dispatch({ type: 'SET_LOADING_STATE', payload: false });
@@ -383,11 +379,11 @@ const register = async (
   try {
     dispatch({ type: 'SET_LOADING_STATE', payload: true });
     await apiRegister(first_name, last_name, email, password);
-    toast({ title: 'Registered successfully' });
+    toast.success('Registered successfully');
     return true;
   } catch (error: any) {
     dispatch({ type: 'SET_AUTH_ERROR', payload: 'Registration failed' });
-    toast({ title: 'Signup failed', description: error.message, variant: 'destructive' });
+    toast.error(error.message || 'Signup failed');
     return false;
   } finally {
     dispatch({ type: 'SET_LOADING_STATE', payload: false });
@@ -398,7 +394,7 @@ const register = async (
   const logout = () => {
     localStorage.removeItem('currentUser');
     dispatch({ type: 'SET_USER', payload: null });
-    toast({ title: 'Logged out', description: 'You have successfully logged out.' });
+    toast.info('You have successfully logged out.');
   };
 
   return (
